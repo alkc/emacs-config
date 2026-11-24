@@ -144,7 +144,9 @@
     (csv-header-line)))
 
 (use-package! csv-mode
-  :hook (csv-mode . alkc/csv-display-setup))
+  :hook (csv-mode . alkc/csv-display-setup)
+  :bind (:map csv-mode-map
+              ("C-c t l" . toggle-truncate-lines)))
 
 ;; NEXTFLOW:
 
