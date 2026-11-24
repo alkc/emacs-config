@@ -461,9 +461,29 @@
   )
 
 (after! projectile
+  (defun alkc/projectile-agent-shell-session-strategy (context)
+    "Ask whether to start fresh or resume the latest session in CONTEXT."
+    (let* ((session (seq-first (alist-get :sessions context)))
+           (title (alist-get 'title session))
+           (updated (alist-get 'updatedAt session))
+           (new "Start a new default shell")
+           (latest (when session
+                     (format "Resume latest: %s%s"
+                             (if (and title (not (string-blank-p title)))
+                                 title
+                               (alist-get 'sessionId session))
+                             (if updated (format " (%s)" updated) "")))))
+      (if (equal (completing-read "Project agent shell: "
+                                  (delq nil (list new latest))
+                                  nil t nil nil new)
+                 new)
+          'new
+        'latest)))
+
   (defun alkc/projectile-open-project ()
-    "Fill the frame with project status or Dired and any existing agent shell."
-    (let* ((default-directory (projectile-project-root))
+    "Show project status or Dired alongside the chosen agent shell."
+    (let* ((root (projectile-project-root))
+           (default-directory root)
            ;; Match Agent Shell's default: the most recently used project shell.
            (shell-buffer (when (fboundp 'agent-shell-project-buffers)
                            (car (agent-shell-project-buffers default-directory)))))
@@ -472,9 +492,19 @@
         (dired default-directory))
       (let ((ignore-window-parameters t))
         (delete-other-windows))
-      (when (buffer-live-p shell-buffer)
-        (let ((split-width-threshold 0))
-          (when (window-splittable-p (selected-window) t)
+      (let ((split-width-threshold 0))
+        (when (window-splittable-p (selected-window) t)
+          (unless (buffer-live-p shell-buffer)
+            (require 'agent-shell)
+            (setq shell-buffer
+                  (agent-shell--start
+                   :config agent-shell-preferred-agent-config
+                   :cwd root
+                   :no-focus t
+                   :new-session t
+                   :session-strategy
+                   #'alkc/projectile-agent-shell-session-strategy)))
+          (when (buffer-live-p shell-buffer)
             (set-window-buffer (split-window-right) shell-buffer))))))
 
   (setq projectile-switch-project-action #'alkc/projectile-open-project)
