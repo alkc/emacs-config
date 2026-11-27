@@ -218,28 +218,60 @@
   (setq gptel-backend (gptel-make-openai-oauth "OpenAI-sub")
         gptel-model 'gpt-5.6-luna)
   (add-hook 'gptel-post-response-functions #'gptel-end-of-response)
-  (add-hook 'gptel-post-stream-hook #'gptel-auto-scroll)
+  (add-hook 'gptel-post-stream-hook #'gptel-auto-scroll))
 
-  (defun alkc/gptel-qa (question)
-    "Ask QUESTION in the reusable *QA* gptel session."
-    (interactive (list (read-string "Ask QA: ")))
-    (when (string-blank-p question)
-      (user-error "Question cannot be empty"))
-    (let ((buffer (gptel "*QA*")))
-      (with-current-buffer buffer
-        (setq-local gptel--system-message
-                    "
+(defun alkc/gptel-qa-buffer ()
+  "Return the reusable *QA* gptel buffer, creating it if needed."
+  (or (get-buffer "*QA*")
+      (progn
+        (require 'gptel)
+        (let ((buffer (gptel "*QA*")))
+          (with-current-buffer buffer
+            (setq-local gptel--system-message
+                        "
 - Answer directly in a clear, concise, matter-of-fact style.
 - Lead with the answer and avoid preambles, tangents, and closing pleasantries.
 - Use short paragraphs; number steps only when the user needs to take several actions.
 - If the user sends code without a question, briefly explain what it does and any important behavior or uncertainty.
 - If the user sends only a technical term, define it in a few sentences.
-- Treat other context-free input as a request for a brief explanation. Expand when the user asks for detail."
-                    )
-        (goto-char (point-max))
-        (insert question)
-        (gptel-send))
-      (pop-to-buffer buffer))))
+- Treat other context-free input as a request for a brief explanation. Expand when the user asks for detail."))
+          buffer))))
+
+(defun alkc/gptel-qa (question)
+  "Ask QUESTION in the reusable *QA* gptel session."
+  (interactive (list (read-string "Ask QA: ")))
+  (when (string-blank-p question)
+    (user-error "Question cannot be empty"))
+  (let ((buffer (alkc/gptel-qa-buffer)))
+    (with-current-buffer buffer
+      (goto-char (point-max))
+      (insert question)
+      (gptel-send))
+    (pop-to-buffer buffer)))
+
+(defun alkc/show-gptel-qa ()
+  "Toggle *QA* and focus its trailing empty Org prompt, if present."
+  (interactive)
+  (let ((buffer (alkc/gptel-qa-buffer)))
+    (if-let* ((window (get-buffer-window buffer)))
+        (let ((previous (window-parameter window 'alkc/qa-previous-window)))
+          (quit-window nil window)
+          (when (window-live-p previous)
+            (select-window previous)))
+      (let* ((previous (selected-window))
+             (window (display-buffer-in-side-window
+                      buffer '((side . right) (window-width . 0.33)))))
+        (when (window-live-p window)
+          (set-window-parameter window 'alkc/qa-previous-window previous)
+          (select-window window)
+          (let ((prompt-end
+                 (save-excursion
+                   (goto-char (point-max))
+                   (save-match-data
+                     (when (re-search-backward "^\\(\\*+ +\\)[\n \t]*\\'" nil t)
+                       (match-end 1))))))
+            (when prompt-end
+              (goto-char prompt-end))))))))
 
 (with-eval-after-load 'gptel-magit
   (setq gptel-magit-model 'gpt-5.6-luna
@@ -537,7 +569,7 @@
  ;; Free up C-' for Avy.
  "M-'" #'consult-imenu
  "C-c f a" #'alkc/agent-shell-emacs-config
- "C-c Q" #'alkc/gptel-qa
+ "C-c Q" #'alkc/show-gptel-qa
  "C-c i d" #'alkc/insert-docker-host-ip
  "C-x 2" #'my/split-window-below-and-focus
  "C-x 3" #'my/split-window-right-and-focus
