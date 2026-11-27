@@ -227,6 +227,7 @@
         (require 'gptel)
         (let ((buffer (gptel "*QA*")))
           (with-current-buffer buffer
+            (setq-local gptel-model 'gpt-5.6-sol)
             (setq-local gptel--system-message
                         "
 - Answer directly in a clear, concise, matter-of-fact style.
