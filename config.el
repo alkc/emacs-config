@@ -138,7 +138,8 @@
 (defun alkc/csv-display-setup ()
   "Align CSV and TSV records and keep the first row visible."
   (visual-line-mode -1)
-  (setq-local truncate-lines t)
+  (setq-local truncate-lines t
+              csv-align-max-width most-positive-fixnum)
   (csv-align-mode 1)
   (unless (bound-and-true-p csv--header-line)
     (csv-header-line)))
