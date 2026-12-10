@@ -87,6 +87,11 @@
   (setq org-appear-delay 0.2)
   :hook org-mode)
 
+(use-package! denote
+  :commands denote
+  :config
+  (setq denote-directory (expand-file-name "notes/" org-directory)))
+
 (defun alkc/org-capture-journal ()
   "Open a capture buffer using the journal template."
   (interactive)
