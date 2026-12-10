@@ -42,9 +42,7 @@
           ("c" "Calendar" entry (file+headline +org-capture-calendar-file "Inbox")
            "* %?\n%i" :prepend t)
           ("n" "Personal notes" entry (file+headline +org-capture-notes-file "Inbox")
-           "* %u %?\n%i" :prepend t)
-          ("j" "Journal" entry (file+olp+datetree +org-capture-journal-file)
-           "* %U %?\n%i" :prepend t))))
+           "* %u %?\n%i" :prepend t))))
 
 (defun alkc/org-agenda-now ()
   "Open the Now, today, and other tasks agenda."
@@ -92,16 +90,13 @@
   :config
   (setq denote-directory (expand-file-name "notes/" org-directory)))
 
-(defun alkc/org-capture-journal ()
-  "Open a capture buffer using the journal template."
-  (interactive)
-  (org-capture nil "j"))
+(use-package! denote-journal
+  :bind ("C-c j" . denote-journal-new-or-existing-entry))
 
 (defun alkc/org-soppa ()
   "Dive straight into soup"
   (interactive)
   (switch-to-buffer (find-file-noselect "~/org/soppa.org")))
 
-(map! "C-c j" #'alkc/org-capture-journal
-      "C-c A" #'alkc/org-agenda-now
+(map! "C-c A" #'alkc/org-agenda-now
       "C-c N" #'alkc/org-soppa)
