@@ -87,16 +87,16 @@
   (setq org-appear-delay 0.2)
   :hook org-mode)
 
-(defun alkc/capture-journal ()
+(defun alkc/org-capture-journal ()
   "Open a capture buffer using the journal template."
   (interactive)
   (org-capture nil "j"))
 
-(defun alkc/soppa ()
+(defun alkc/org-soppa ()
   "Dive straight into soup"
   (interactive)
   (switch-to-buffer (find-file-noselect "~/org/soppa.org")))
 
-(map! "C-c j" #'alkc/capture-journal
+(map! "C-c j" #'alkc/org-capture-journal
       "C-c A" #'alkc/org-agenda-now
-      "C-c N" #'alkc/soppa)
+      "C-c N" #'alkc/org-soppa)

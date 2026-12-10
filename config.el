@@ -209,11 +209,11 @@
 (map! "M-å" #'ispell-word)
 
 (after! ispell
-  (let* ((my/ispell-dictionaries '("sv_SE" "en_US" "pl_PL"))
-         (my/ispell-dictionary (mapconcat #'identity my/ispell-dictionaries ",")))
+  (let* ((alkc/ispell-dictionaries '("sv_SE" "en_US" "pl_PL"))
+         (alkc/ispell-dictionary (mapconcat #'identity alkc/ispell-dictionaries ",")))
     (setq ispell-program-name "hunspell"
           ispell-really-hunspell t
-          ispell-dictionary my/ispell-dictionary)
+          ispell-dictionary alkc/ispell-dictionary)
     (when (fboundp 'ispell-hunspell-add-multi-dic)
       (ispell-set-spellchecker-params)
       (let* ((available-dictionaries (mapcar #'car ispell-hunspell-dict-paths-alist))
@@ -222,7 +222,7 @@
                     (mapcar (lambda (dictionary)
                               (and (member dictionary available-dictionaries)
                                    dictionary))
-                            my/ispell-dictionaries))))
+                            alkc/ispell-dictionaries))))
         (setq ispell-dictionary (mapconcat #'identity installed-dictionaries ","))
         (when installed-dictionaries
           (ispell-hunspell-add-multi-dic ispell-dictionary))))))
@@ -230,21 +230,21 @@
 (when (string= (system-name) "RS30211241")
   (load-file "/home/alkc/.local/SMD-dotfiles/smd.el"))
 
-(defun my/split-window-right-and-focus ()
+(defun alkc/split-window-right-and-focus ()
   "Split the selected window to the right and move focus to the new window."
   (interactive)
   (split-window-right)
   (other-window 1))
 
-(defun my/split-window-below-and-focus ()
+(defun alkc/split-window-below-and-focus ()
   "Split the selected window below and move focus to the new window."
   (interactive)
   (split-window-below)
   (other-window 1))
 
-(defun my/magit-status-other-window ()
+(defun alkc/magit-status-other-window ()
   (interactive)
-  (my/split-window-right-and-focus)
+  (alkc/split-window-right-and-focus)
   (let ((magit-window (selected-window)))
     (set-window-parameter magit-window 'magit-dedicated t)
     (magit-status)
@@ -258,10 +258,10 @@
                 nil t))))
 
 (after! magit
-  (map! "C-x G" #'my/magit-status-other-window))
+  (map! "C-x G" #'alkc/magit-status-other-window))
 
 (after! avy
-  (defun avy-action-embark (pt)
+  (defun alkc/avy-action-embark (pt)
     (unwind-protect
         (save-excursion
           (goto-char pt)
@@ -270,7 +270,7 @@
        (cdr (ring-ref avy-ring 0))))
     t)
 
-  (defun avy-action-helpful (pt)
+  (defun alkc/avy-action-helpful (pt)
     (save-excursion
       (goto-char pt)
       (helpful-at-point))
@@ -278,8 +278,8 @@
      (cdr (ring-ref avy-ring 0)))
     t)
 
-  (setf (alist-get ?H avy-dispatch-alist) 'avy-action-helpful)
-  (setf (alist-get ?. avy-dispatch-alist) 'avy-action-embark))
+  (setf (alist-get ?H avy-dispatch-alist) 'alkc/avy-action-helpful)
+  (setf (alist-get ?. avy-dispatch-alist) 'alkc/avy-action-embark))
 
 (after! projectile
   (defun alkc/projectile-agent-shell-session-strategy (context)
@@ -332,12 +332,12 @@
 
   ;; Disable projectile project detection for remote buffers. Fixes issue where switching remote
   ;; dirs in tramp took 5-12 seconds as projectile searched dir structure for some project file.
-  (defun my/projectile-track-known-projects-skip-remote-a (orig-fn &rest args)
+  (defun alkc/projectile-track-known-projects-skip-remote-a (orig-fn &rest args)
     (unless (file-remote-p default-directory)
       (apply orig-fn args)))
 
   (advice-add #'projectile-track-known-projects-find-file-hook
-              :around #'my/projectile-track-known-projects-skip-remote-a))
+              :around #'alkc/projectile-track-known-projects-skip-remote-a))
 
 ;; General editing and window shortcuts.
 (map!
@@ -347,8 +347,8 @@
  "C-<tab>" #'next-buffer
  "C-<iso-lefttab>" #'previous-buffer
  "C-c i d" #'alkc/insert-docker-host-ip
- "C-x 2" #'my/split-window-below-and-focus
- "C-x 3" #'my/split-window-right-and-focus
+ "C-x 2" #'alkc/split-window-below-and-focus
+ "C-x 3" #'alkc/split-window-right-and-focus
  "C-x O" #'+popup/other)
 
 (after! embark
