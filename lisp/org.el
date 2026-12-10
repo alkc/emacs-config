@@ -86,9 +86,10 @@
   :hook org-mode)
 
 (use-package! denote
-  :commands denote
+  :demand t
   :config
-  (setq denote-directory (expand-file-name "notes/" org-directory)))
+  (setq denote-directory (expand-file-name "notes/" org-directory))
+  (denote-rename-buffer-mode 1))
 
 (use-package! denote-journal
   :bind ("C-c j" . denote-journal-new-or-existing-entry))
