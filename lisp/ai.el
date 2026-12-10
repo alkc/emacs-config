@@ -96,14 +96,14 @@ Otherwise, leave it for editing."
 (after! gptel-magit
   (setq gptel-magit-model 'gpt-6-luna
         gptel-magit-commit-prompt
-        "Write a short, clear Git commit message summarizing the staged diff.
+        "Summarize the main change in the staged diff in one short Git commit subject.
 
-- Use a plain subject line, ideally under 60 characters.
+- Start with a lowercase imperative verb and aim for 3 to 5 words.
+- Use only the words needed to identify the change. Omit file names and secondary details unless they are essential.
 - Do not use Conventional Commits types or scope prefixes such as feat:, chore:, fix(parser):, (feat), or (chore).
-- Capitalize the subject, use the imperative mood, and omit ending punctuation.
-- Add a concise body after a blank line only when useful.
-- Return only the commit message, without Markdown fences or commentary.
-- Do Not Capitalize Every Word Like This"))
+- Return only the subject, without a body, ending punctuation, Markdown, or commentary.
+
+Example for a diff that changes the default gptel models: update gptel models"))
 
 (defun alkc/agent-shell-emacs-config ()
   "Open or create an agent shell for the active Doom config directory."
