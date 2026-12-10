@@ -96,3 +96,7 @@
   "Dive straight into soup"
   (interactive)
   (switch-to-buffer (find-file-noselect "~/org/soppa.org")))
+
+(map! "C-c j" #'alkc/capture-journal
+      "C-c A" #'alkc/org-agenda-now
+      "C-c N" #'alkc/soppa)

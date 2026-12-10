@@ -181,6 +181,10 @@
   (interactive "*")
   (insert "172.17.0.1"))
 
+(use-package! consult
+  ;; Free up C-' for Avy.
+  :bind ("M-'" . consult-imenu))
+
 (use-package! avy
   :init
   (define-key isearch-mode-map (kbd "C-'") 'avy-isearch)
@@ -199,6 +203,10 @@
 (load! "lisp/ai")
 
 (load! "lisp/org")
+
+;; Replace the default spelling shortcut.
+(global-unset-key (kbd "M-$"))
+(map! "M-å" #'ispell-word)
 
 (after! ispell
   (let* ((my/ispell-dictionaries '("sv_SE" "en_US" "pl_PL"))
@@ -248,6 +256,9 @@
                     (ignore-errors
                       (delete-window magit-window))))
                 nil t))))
+
+(after! magit
+  (map! "C-x G" #'my/magit-status-other-window))
 
 (after! avy
   (defun avy-action-embark (pt)
@@ -328,35 +339,19 @@
   (advice-add #'projectile-track-known-projects-find-file-hook
               :around #'my/projectile-track-known-projects-skip-remote-a))
 
-;; Custom keybindings
-;; Package :bind declarations stay with use-package! to preserve autoloading.
-;; Dashboard remapping, agent-shell's typing fix, and Avy dispatch actions
-;; stay with the setup they customize.
-
-;; Replace the default spelling shortcut below.
-(global-unset-key (kbd "M-$"))
-
+;; General editing and window shortcuts.
 (map!
- "M-å" #'ispell-word
  "M-n" #'forward-paragraph
  "M-p" #'backward-paragraph
  "M-o" #'other-window
  "C-<tab>" #'next-buffer
  "C-<iso-lefttab>" #'previous-buffer
- ;; Free up C-' for Avy.
- "M-'" #'consult-imenu
- "C-c f a" #'alkc/agent-shell-emacs-config
- "C-c Q" #'alkc/show-gptel-qa
  "C-c i d" #'alkc/insert-docker-host-ip
  "C-x 2" #'my/split-window-below-and-focus
  "C-x 3" #'my/split-window-right-and-focus
- "C-c j" #'alkc/capture-journal
- "C-c A" #'alkc/org-agenda-now
- "C-c N" #'alkc/soppa
  "C-x O" #'+popup/other)
 
 (after! embark
-  (keymap-set embark-general-map "?" #'gptel-quick)
   (keymap-set embark-identifier-map "o" #'xref-find-definitions-other-window)
   (keymap-set embark-file-map "SPC" #'view-file-other-window)
   (keymap-set embark-file-map "-" #'embark-dired-jump)
@@ -366,9 +361,6 @@
   (keymap-set embark-region-map "w" #'ispell-region)
   (keymap-set embark-identifier-map "w" #'ispell-word)
   (keymap-set embark-prose-map "w" #'ispell-region))
-
-(after! magit
-  (map! "C-x G" #'my/magit-status-other-window))
 
 (after! project
   ;; Move the native project prefix from C-x p to C-x P, leaving C-x p

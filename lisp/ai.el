@@ -88,6 +88,11 @@ Otherwise, leave it for editing."
         (select-window previous))))
    (t (alkc/gptel-qa-open))))
 
+(map! "C-c Q" #'alkc/show-gptel-qa)
+
+(after! embark
+  (keymap-set embark-general-map "?" #'gptel-quick))
+
 (after! gptel-magit
   (setq gptel-magit-model 'gpt-5.6-luna
         gptel-magit-commit-prompt
@@ -118,5 +123,6 @@ Otherwise, leave it for editing."
         '(("reasoning_effort" . "medium")))
   (setq agent-shell-preferred-agent-config
         (agent-shell-openai-make-codex-config))
-  :bind (("C-c o a" . agent-shell)
+  :bind (("C-c f a" . alkc/agent-shell-emacs-config)
+         ("C-c o a" . agent-shell)
          ("C-x A" . agent-shell-switch-buffer)))
