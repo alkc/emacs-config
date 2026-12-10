@@ -82,24 +82,19 @@
 (use-package! fuzzy-clock
   :config
   (setq fuzzy-clock-fuzziness 'part-of-day)
-  (setq fuzzy-clock-update-interval 3600)  
+  (setq fuzzy-clock-update-interval 3600)
   (fuzzy-clock-mode 1))
-
 
 (let ((local-bin (expand-file-name "~/.local/bin")))
   (when (file-directory-p local-bin)
     (setenv "PATH" (concat local-bin path-separator (getenv "PATH")))
     (add-to-list 'exec-path local-bin)))
 
-;; Comment out not to skip over underscores when moving by word
-;; For a majority of programming languages, an underscore is part of a word or symbol.
-;;(modify-syntax-entry  ?_ "w" (standard-syntax-table))
-
 (let ((splash-image "/home/alkc/.config/emacs/modules/ui/doom-dashboard/M-x_butterfly.png"))
   (when (file-exists-p splash-image)
     (setq fancy-splash-image splash-image)))
 
-;; Setup central bkp dir:
+;; Store backups centrally.
 (setq backup-directory-alist `(("." . "~/.saves")))
 (setq backup-by-copying t)
 (setq delete-old-versions t
@@ -107,32 +102,28 @@
       kept-old-versions 2
       version-control t)
 
-;; SHUT UP:
+;; Allow theme changes without confirmation.
 (setq custom-safe-themes t)
 
-;; Config dark/light mode switcher
 (use-package! heaven-and-hell
   :config
-  (setq heaven-and-hell-theme-type 'dark) ;; Omit to use light by default
+  (setq heaven-and-hell-theme-type 'dark)
   (setq heaven-and-hell-themes
-        '(
-          (light . (modus-operandi))
-          (dark . (ef-dream))
-          )
-        ) 
+        '((light . (modus-operandi))
+          (dark . (ef-dream))))
   (setq heaven-and-hell-load-theme-no-confirm t)
   :hook (after-init . heaven-and-hell-init-hook)
   :bind ("C-c t h" . heaven-and-hell-toggle-theme))
 
 (setq confirm-kill-emacs nil)
 
-(setq projectile-project-search-path '("~/projects/" ))
+(setq projectile-project-search-path '("~/projects/"))
 (setopt display-fill-column-indicator-column 100)
 
 ;; Keep nallo changelogs in plain text, regardless of other Markdown files.
 (add-to-list 'auto-mode-alist '("/nallo/CHANGELOG\\.md\\'" . fundamental-mode))
 
-(use-package! python-mode 
+(use-package! python-mode
   :hook (python-mode . display-fill-column-indicator-mode))
 
 (defun alkc/csv-display-setup ()
@@ -149,40 +140,33 @@
   :bind (:map csv-mode-map
               ("C-c t l" . toggle-truncate-lines)))
 
-;; NEXTFLOW:
-
 (use-package! nextflow-mode
   :config
   (set-docsets! 'nextflow-mode "Groovy")
   :init
-  (add-hook 'nextflow-mode-hook #'lsp-deferred)
-  )
+  (add-hook 'nextflow-mode-hook #'lsp-deferred))
 
 (use-package! lsp-mode
   :config
-  (setq lsp-nextflow-server-file "/home/alkc/.config/emacs/.local/etc/lsp/nextflow-language-server-26.04.4.jar")
-  )
-
+  (setq lsp-nextflow-server-file "/home/alkc/.config/emacs/.local/etc/lsp/nextflow-language-server-26.04.4.jar"))
 
 ;; Connect to `main` workspace in new emacsclient sessions
 (setq persp-emacsclient-init-frame-behaviour-override "main")
 
-;; Use the docker compose plugin instead if docker-compose
+;; Use the Docker Compose plugin instead of docker-compose.
 (eval-after-load 'docker-compose
   '(setq docker-compose-command "docker compose"))
 
 (use-package! nov
   :config
-  (add-to-list 'auto-mode-alist '("\\.epub\\'" . nov-mode))
-  )
-
+  (add-to-list 'auto-mode-alist '("\\.epub\\'" . nov-mode)))
 
 (after! vterm
   (add-to-list 'vterm-environment "EMACS_VTERM=1")
 
-  ;; TODO: Sometimes opens non-login shell? W/O sourcing .bashrc + precious aliases
+  ;; TODO: Check shells that skip .bashrc and its aliases.
   (setq vterm-tramp-shells '(("docker" "sh")
-                             ("ssh" "bash -l")))
+                            ("ssh" "bash -l")))
 
   (defun alkc/vterm-ssh-disconnect ()
     "Send the OpenSSH disconnect escape at the start of an input line."
@@ -192,7 +176,6 @@
 
   (keymap-set vterm-mode-map "C-c C-." #'alkc/vterm-ssh-disconnect))
 
-
 (defun alkc/insert-docker-host-ip ()
   "Insert the default Docker bridge host IP at point."
   (interactive "*")
@@ -201,15 +184,14 @@
 (use-package! avy
   :init
   (define-key isearch-mode-map (kbd "C-'") 'avy-isearch)
-  :bind (("C-ä"     . avy-goto-char      )
-         ("C-'"     . avy-goto-char-2    )
+  :bind (("C-ä"     . avy-goto-char)
+         ("C-'"     . avy-goto-char-2)
          ("M-ä"     . avy-goto-char-timer)
-         ("M-g g"   . avy-goto-line      )
-         ("M-g M-g" . avy-goto-line      )
-         ("M-g w"   . avy-goto-word-1    )
-         ("M-g e"   . avy-goto-word-0    )
-         ("M-g k r" . avy-kill-region    )
-         )
+         ("M-g g"   . avy-goto-line)
+         ("M-g M-g" . avy-goto-line)
+         ("M-g w"   . avy-goto-word-1)
+         ("M-g e"   . avy-goto-word-0)
+         ("M-g k r" . avy-kill-region))
   :config
   (setq avy-timeout-seconds 0.8)
   (setq avy-all-windows t))
@@ -252,7 +234,6 @@
   (split-window-below)
   (other-window 1))
 
-
 (defun my/magit-status-other-window ()
   (interactive)
   (my/split-window-right-and-focus)
@@ -268,10 +249,7 @@
                       (delete-window magit-window))))
                 nil t))))
 
-
 (after! avy
-
-  ;; ACTIONS
   (defun avy-action-embark (pt)
     (unwind-protect
         (save-excursion
@@ -280,7 +258,7 @@
       (select-window
        (cdr (ring-ref avy-ring 0))))
     t)
-  
+
   (defun avy-action-helpful (pt)
     (save-excursion
       (goto-char pt)
@@ -289,10 +267,8 @@
      (cdr (ring-ref avy-ring 0)))
     t)
 
-  ;; AVY KEYMAP
   (setf (alist-get ?H avy-dispatch-alist) 'avy-action-helpful)
-  (setf (alist-get ?. avy-dispatch-alist) 'avy-action-embark)
-  )
+  (setf (alist-get ?. avy-dispatch-alist) 'avy-action-embark))
 
 (after! projectile
   (defun alkc/projectile-agent-shell-session-strategy (context)
@@ -350,15 +326,14 @@
       (apply orig-fn args)))
 
   (advice-add #'projectile-track-known-projects-find-file-hook
-              :around #'my/projectile-track-known-projects-skip-remote-a)
-  )
+              :around #'my/projectile-track-known-projects-skip-remote-a))
 
 ;; Custom keybindings
 ;; Package :bind declarations stay with use-package! to preserve autoloading.
 ;; Dashboard remapping, agent-shell's typing fix, and Avy dispatch actions
 ;; stay with the setup they customize.
 
-;; Unset ispell:
+;; Replace the default spelling shortcut below.
 (global-unset-key (kbd "M-$"))
 
 (map!
@@ -390,8 +365,7 @@
   (keymap-unset embark-prose-map "$")
   (keymap-set embark-region-map "w" #'ispell-region)
   (keymap-set embark-identifier-map "w" #'ispell-word)
-  (keymap-set embark-prose-map "w" #'ispell-region)
-  )
+  (keymap-set embark-prose-map "w" #'ispell-region))
 
 (after! magit
   (map! "C-x G" #'my/magit-status-other-window))
@@ -403,6 +377,3 @@
   (define-key ctl-x-map (kbd "p") #'switch-to-minibuffer))
 
 (use-package! wizard)
-;; TODO:  Move to work.el 
-(add-to-list 'auto-mode-alist
-             '("/nallo/CHANGELOG\\.md\\'" . fundamental-mode))

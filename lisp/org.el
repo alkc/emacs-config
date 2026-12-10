@@ -26,12 +26,12 @@
   (setq org-agenda-include-diary t)
   (setq org-archive-location  "./archive/%s_archive::")
   (setq org-agenda-archives-mode t)
-  (setq org-default-notes-file     (concat org-directory "soppa.org"    ))
+  (setq org-default-notes-file     (concat org-directory "soppa.org"))
   ;; ORG-CAPTURE
-  (setq +org-capture-notes-file    (concat org-directory "soppa.org"    ))
-  (setq +org-capture-todo-file     (concat org-directory "soppa.org"    ))
-  (setq +org-capture-projects-file (concat org-directory "soppa.org"    ))
-  (setq +org-capture-calendar-file (concat org-directory "calendar.org" ))
+  (setq +org-capture-notes-file    (concat org-directory "soppa.org"))
+  (setq +org-capture-todo-file     (concat org-directory "soppa.org"))
+  (setq +org-capture-projects-file (concat org-directory "soppa.org"))
+  (setq +org-capture-calendar-file (concat org-directory "calendar.org"))
   (setq org-capture-templates
         '(("t" "TODO Inbox" entry (file+headline +org-capture-todo-file "Inbox")
            "* TODO %?\n%i" :prepend t)
@@ -44,9 +44,7 @@
           ("n" "Personal notes" entry (file+headline +org-capture-notes-file "Inbox")
            "* %u %?\n%i" :prepend t)
           ("j" "Journal" entry (file+olp+datetree +org-capture-journal-file)
-           "* %U %?\n%i" :prepend t)
-          )
-        ))
+           "* %U %?\n%i" :prepend t))))
 
 (defun alkc/org-agenda-now ()
   "Open the Now, today, and other tasks agenda."
@@ -87,9 +85,7 @@
 (use-package! org-appear
   :init
   (setq org-appear-delay 0.2)
-  :hook
-  org-mode
-  )
+  :hook org-mode)
 
 (defun alkc/capture-journal ()
   "Open a capture buffer using the journal template."

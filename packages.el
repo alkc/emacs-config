@@ -53,16 +53,14 @@
 (package! heaven-and-hell)
 (package! ef-themes)
 
-;; Magit forge?
-;; (package! sqlite3) ;; I think magit/forge needs this.
-
 ;; Nextflow-mode
 (package! cl-lib)
 (package! groovy-mode)
 (package! nextflow-mode
   :recipe (:host github :repo "edmundmiller/nextflow-mode")
   :pin "f78a679")
-;; epub reading:
+
+;; EPUB reading
 (package! nov)
 
 ;; agent-shell
