@@ -76,6 +76,7 @@
   :recipe (:nonrecursive t))
 
 (package! org-appear)
+(package! denote)
 
 (package! wizard
   :recipe (:host github :repo "jamescherti/wizard.el"))
