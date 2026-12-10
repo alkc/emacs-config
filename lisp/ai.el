@@ -3,7 +3,7 @@
 (use-package! gptel
   :config
   (setq gptel-backend (gptel-make-openai-oauth "OpenAI-sub")
-        gptel-model 'gpt-5.6-luna)
+        gptel-model 'gpt-6.1-terra)
   (add-hook 'gptel-post-response-functions #'gptel-end-of-response)
   (add-hook 'gptel-post-stream-hook #'gptel-auto-scroll))
 
@@ -25,7 +25,7 @@
         (require 'gptel)
         (let ((buffer (gptel "*QA*")))
           (with-current-buffer buffer
-            (setq-local gptel-model 'gpt-5.6-sol
+            (setq-local gptel-model 'gpt-6.1-terra
                         gptel--system-message alkc/gptel-qa-system-message))
           buffer))))
 
@@ -94,7 +94,7 @@ Otherwise, leave it for editing."
   (keymap-set embark-general-map "?" #'gptel-quick))
 
 (after! gptel-magit
-  (setq gptel-magit-model 'gpt-5.6-luna
+  (setq gptel-magit-model 'gpt-6-luna
         gptel-magit-commit-prompt
         "Write a short, clear Git commit message summarizing the staged diff.
 
