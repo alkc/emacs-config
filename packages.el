@@ -77,6 +77,7 @@
 
 (package! org-appear)
 (package! denote)
+(package! denote-journal)
 
 (package! wizard
   :recipe (:host github :repo "jamescherti/wizard.el"))
