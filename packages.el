@@ -52,6 +52,12 @@
 (package! doom-themes)
 (package! heaven-and-hell)
 (package! ef-themes)
+(package! quiver
+  :recipe (:host github :repo "vidjuheffex/quiver"
+           :files (:defaults "build.sh" "build-windows.ps1"
+                   ("native" "native/quiver.m" "native/quiver-x11.c"
+                    "native/quiver-x11-alpha.c" "native/quiver-pgtk.c"
+                    "native/quiver-win32.cpp" "native/quiver-win32-surface.h"))))
 
 ;; Nextflow-mode
 (package! cl-lib)

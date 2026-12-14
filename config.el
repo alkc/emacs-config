@@ -150,6 +150,9 @@
   :config
   (setq lsp-nextflow-server-file "/home/alkc/.config/emacs/.local/etc/lsp/nextflow-language-server-26.04.4.jar"))
 
+(use-package! quiver
+  :hook (lsp-managed-mode . quiver-lsp-mode-setup))
+
 ;; Connect to `main` workspace in new emacsclient sessions
 (setq persp-emacsclient-init-frame-behaviour-override "main")
 
