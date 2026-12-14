@@ -153,6 +153,10 @@
 (use-package! quiver
   :hook (lsp-managed-mode . quiver-lsp-mode-setup))
 
+(after! apheleia
+  (setf (alist-get 'shfmt apheleia-formatters)
+        '("shfmt" "-i" "4" "-filename" filepath "-")))
+
 ;; Connect to `main` workspace in new emacsclient sessions
 (setq persp-emacsclient-init-frame-behaviour-override "main")
 
