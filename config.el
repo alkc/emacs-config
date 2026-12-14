@@ -153,6 +153,9 @@
 ;; Connect to `main` workspace in new emacsclient sessions
 (setq persp-emacsclient-init-frame-behaviour-override "main")
 
+;; Run the custom layout after Doom switches to the project's workspace.
+(setq +workspaces-switch-project-function #'alkc/projectile-open-project)
+
 ;; Use the Docker Compose plugin instead of docker-compose.
 (eval-after-load 'docker-compose
   '(setq docker-compose-command "docker compose"))
@@ -301,10 +304,9 @@
           'new
         'latest)))
 
-  (defun alkc/projectile-open-project ()
-    "Show project status or Dired alongside the chosen agent shell."
-    (let* ((root (projectile-project-root))
-           (default-directory root)
+  (defun alkc/projectile-open-project (root)
+    "Show status or Dired for project ROOT alongside the chosen agent shell."
+    (let* ((default-directory (file-name-as-directory root))
            ;; Match Agent Shell's default: the most recently used project shell.
            (shell-buffer (when (fboundp 'agent-shell-project-buffers)
                            (car (agent-shell-project-buffers default-directory)))))
@@ -327,8 +329,6 @@
                    #'alkc/projectile-agent-shell-session-strategy)))
           (when (buffer-live-p shell-buffer)
             (set-window-buffer (split-window-right) shell-buffer))))))
-
-  (setq projectile-switch-project-action #'alkc/projectile-open-project)
 
   ;; Disable projectile project detection for remote buffers. Fixes issue where switching remote
   ;; dirs in tramp took 5-12 seconds as projectile searched dir structure for some project file.
