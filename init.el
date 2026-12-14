@@ -22,6 +22,7 @@
        
        :completion           
        company               ; the ultimate code completion backend
+       ;;(corfu +orderless)   ; upstream default, an alternative to company [+dabbrev +icons]
        ;;helm                ; the *other* search engine for love and life
        ;;ido                 ; the other *other* search engine...
        ;;ivy                 ; a search engine for love and life
@@ -43,6 +44,7 @@
        ;;neotree             ; a project drawer, like NERDTree for vim
        ophints               ; highlight the region an operation acts on
        (popup +defaults)     ; tame sudden yet inevitable temporary windows
+       ;;smooth-scroll      ; smooth scrolling [+interpolate]
        ;;tabs                ; a tab bar for Emacs
        treemacs              ; a project drawer, like neotree but cooler
        ;;unicode             ; extended unicode support for various languages
@@ -50,7 +52,7 @@
        vi-tilde-fringe       ; fringe tildes to mark beyond EOB
        ;;window-select       ; visually switch windows
        workspaces            ; tab emulation, persistence & separate workspaces
-       zen                   ; distraction-free coding or writing
+       zen                   ; distraction-free coding or writing [+focus]
 
        :editor
        ;; (evil +everywhere) ; come to the dark side, we have cookies
@@ -64,40 +66,44 @@
        ;;parinfer            ; turn lisp into python, sort of
        ;;rotate-text         ; cycle region at point between text candidates
        snippets              ; my elves. They type so I don't have to
+       (whitespace +guess +trim) ; detect indentation and trim touched lines
        ;;word-wrap           ; soft wrapping with language-aware indent
 
        :emacs
-       dired                 ; making dired pretty [functional]
+       dired                 ; making dired pretty [functional] [+dirvish]
        electric              ; smarter, keyword-based electric-indent
+       ;;eww                 ; Emacs web browser
        ibuffer               ; interactive buffer management
+       tramp                 ; TRAMP settings for remote files
        undo                  ; persistent, smarter undo for your inevitable mistakes
        vc                    ; version-control and Emacs, sitting in a tree
        
        :term                 
        eshell                ; the elisp shell that works everywhere
+       ;;ghostel             ; Ghostty-based terminal emulation [+everywhere]
        ;;shell               ; simple shell REPL for Emacs
        ;;term                ; basic terminal emulator for Emacs
        vterm                 ; the best terminal emulation in Emacs
        
        :checkers             
-       syntax                ; tasing you for every semicolon you forget
+       syntax                ; tasing you for every semicolon you forget [+icons]
        (spell +flyspell +hunspell)     ; tasing you for misspelling mispelling
        grammar               ; tasing grammar mistake every you make
        
        :tools                
        ;;ansible             
        ;;biblio              ; Writes a PhD for you (citation needed)
-       ;;collab              ; buffers with friends
+       ;;collab              ; buffers with friends [+tunnel]
        debugger              ; FIXME stepping through code, to help you add bugs
        ;;direnv              
-       (docker +lsp)         
+       (docker +lsp)           ; [+tree-sitter]
        ;;editorconfig        ; let someone else argue about tabs vs spaces
        ;;ein                 ; tame Jupyter notebooks with emacs
        (eval +overlay)       ; run code, run (also, repls)
        ;;gist                ; interacting with github gists
        llm 
-       (lookup +dictionary)  ; navigate your code and its documentation
-       (lsp +peek)           ; M-x vscode
+       (lookup +dictionary)  ; navigate your code and its documentation [+yandex]
+       (lsp +peek)           ; M-x vscode [+booster]
        (magit +forge)        ; a git porcelain for Emacs
        ;;make                ; run make tasks from Emacs
        ;;pass                ; password manager for nerds
@@ -105,7 +111,7 @@
        ;;prodigy             ; FIXME managing external services & code builders
        ;;rgb                 ; creating color strings
        ;;taskrunner          ; taskrunner for all your projects
-       ;;terraform           ; infrastructure as code
+       ;;terraform           ; infrastructure as code [+lsp]
        tmux                  ; an API for interacting with tmux
        tree-sitter           ; syntax and parsing, sitting in a tree...
        ;;upload              ; map local to remote projects via ssh/ftp
@@ -115,16 +121,17 @@
        tty                   ; improve the terminal Emacs experience
        
        :lang                 
-       ;;agda                ; types of types of types of types...
+       ;;ada                 ; Ada support [+lsp +tree-sitter]
+       ;;(agda +local)       ; types of types of types of types...
        ;;beancount           ; mind the GAAP
        ;;(cc +lsp)           ; C > C++ == 1
        ;;clojure             ; java with a lisp
-       ;;common-lisp         ; if you've seen one lisp, you've seen them all
+       ;;common-lisp         ; if you've seen one lisp, you've seen them all [+tree-sitter]
        ;;coq                 ; proofs-as-programs
        ;;crystal             ; ruby at the speed of c
        ;;csharp              ; unity, .NET, and mono shenanigans
        data                  ; config/data formats
-       ;;(dart +flutter)     ; paint ui and not much else
+       ;;(dart +flutter)     ; paint ui and not much else [+tree-sitter]
        ;;dhall               
        ;;elixir              ; erlang done right
        ;;elm                 ; care for a cup of TEA?
@@ -134,43 +141,47 @@
        ;;factor              
        ;;faust               ; dsp, but you get to keep your soul
        ;;fortran             ; in FORTRAN, GOD is REAL (unless declared INTEGER)
-       ;;fsharp              ; ML stands for Microsoft's Language
+       ;;fsharp              ; ML stands for Microsoft's Language [+tree-sitter]
        ;;fstar               ; (dependent) types and (monadic) effects and Z3
-       ;;gdscript            ; the language you waited for
+       ;;gdscript            ; the language you waited for [+tree-sitter]
        ;;(go +lsp)           ; the hipster dialect
-       ;;(graphql +lsp)      ; Give queries a REST
+       ;;(graphql +lsp)      ; Give queries a REST [+tree-sitter]
+       ;;graphviz            ; Graphviz DOT support
        ;;(haskell +lsp)      ; a language that's lazier than I am
        ;;hy                  ; readability of scheme w/ speed of python
-       ;;idris               ; a language you can depend on
+       ;;idris               ; a language you can depend on [+lsp]
        json                  ; At least it ain't XML
+       ;;janet               ; Janet support [+tree-sitter]
        ;;(java +lsp)         ; the poster child for carpal tunnel syndrome
        (javascript +tree-sitter) ; all(hope(abandon(ye(who(enter(here))))))
        ;;julia               ; a better, faster MATLAB
-       ;;kotlin              ; a better, slicker Java(Script)
+       ;;kotlin              ; a better, slicker Java(Script) [+tree-sitter]
        ;;latex               ; writing papers in Emacs has never been so fun
-       ;;lean                ; for folks with too much to prove
+       ;;lean                ; for folks with too much to prove [+lsp +v3]
        ;;ledger              ; be audit you can be
        ;;lua                 ; one-based indices? one-based indices
-       markdown              ; writing docs for people to ignore
+       markdown              ; writing docs for people to ignore [+lsp +tree-sitter]
        ;;nim                 ; python + lisp at the speed of c
-       ;;nix                 ; I hereby declare "nix geht mehr!"
+       ;;nix                 ; I hereby declare "nix geht mehr!" [+lsp]
        ;;ocaml               ; an objective camel
+       ;;odin                ; Odin support [+lsp +tree-sitter]
        org                   ; organize your plain life in plain text
        ;;php                 ; perl's insecure younger brother
        ;;plantuml            ; diagrams for confusing people more
        ;;purescript          ; javascript, but functional
-       (python +lsp +pyright +conda) ; beautiful is better than ugly
-       ;;qt                  ; the 'cutest' gui framework ever
-       ;;racket              ; a DSL for DSLs
+       (python +lsp +pyright +conda) ; beautiful is better than ugly [+uv]
+       ;;qt                  ; the 'cutest' gui framework ever [+lsp +tree-sitter]
+       ;;racket              ; a DSL for DSLs [+hash-lang]
        ;;raku                ; the artist formerly known as perl6
        ;;rest                ; Emacs as a REST client
        ;;rst                 ; ReST in peace
        ;;(ruby +rails)       ; 1.step {|i| p "Ruby is #{i.even? ? 'love' : 'life'}"}
        ;;(rust +lsp)         ; Fe2O3.unwrap().unwrap().unwrap().unwrap()
+       ;;scad                ; OpenSCAD support [+lsp +tree-sitter]
        ;;scala               ; java, but good
        ;;(scheme +guile)     ; a fully conniving family of lisps
        (sh +lsp)             ; she sells {ba,z,fi}sh shells on the C xor
-       ;;sml                 
+       ;;sml                   ; [+lsp +tree-sitter]
        ;;solidity            ; do you need a blockchain? No.
        ;;swift               ; who asked for emoji variables?
        ;;terra               ; Earth and Moon in alignment for performance.
@@ -179,18 +190,18 @@
        ;;zig                 ; C, but simpler
 
        :email
-       ;;(mu4e +org +gmail)
+       ;;(mu4e +org +gmail)    ; [+mbsync +offlineimap]
        ;;notmuch
-       ;;(wanderlust +gmail)
+       ;;(wanderlust +gmail)   ; [+xface]
 
        :app
        ;;calendar
        ;;emms
        ;;everywhere        ; *leave* Emacs!? You must be joking
        ;;irc               ; how neckbeards socialize
-       ;;(rss +org)        ; emacs as an RSS reader
+       ;;(rss +org)        ; emacs as an RSS reader [+youtube]
        ;;twitter           ; twitter client https://twitter.com/vnought
 
        :config
        ;;literate
-       (default +bindings +smartparens))
+       (default +bindings +smartparens)) ; [+gnupg]
