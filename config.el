@@ -171,6 +171,8 @@
   :config
   (add-to-list 'auto-mode-alist '("\\.epub\\'" . nov-mode)))
 
+(map! "C-c T" #'+vterm/toggle)
+
 (after! vterm
   (add-to-list 'vterm-environment "EMACS_VTERM=1")
 
