@@ -294,6 +294,7 @@
   (setf (alist-get ?. avy-dispatch-alist) 'alkc/avy-action-embark))
 
 (after! projectile
+  (setq projectile-current-project-on-switch 'keep)
   (defun alkc/projectile-agent-shell-session-strategy (context)
     "Ask whether to start fresh or resume the latest session in CONTEXT."
     (let* ((session (seq-first (alist-get :sessions context)))
